@@ -7,6 +7,46 @@ const jwt = require("jsonwebtoken");
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 const port = process.env.PORT || 5000;
 
+// --- Redis Setup (Safe - falls back to DB if unavailable) ---
+let redis = null;
+let redisAvailable = false;
+try {
+  const Redis = require("ioredis");
+  redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379", {
+    maxRetriesPerRequest: 1,
+    retryStrategy: (times) => (times > 2 ? null : 500),
+  });
+  redis.on("connect", () => { redisAvailable = true; console.log("✅ Redis connected successfully"); });
+  redis.on("error", (err) => { redisAvailable = false; console.warn("⚠️ Redis unavailable, using DB directly:", err.message); });
+} catch (e) {
+  console.log("⚠️ ioredis not installed, running without cache.");
+}
+
+// --- Cache Helpers ---
+const cacheGet = async (key) => {
+  if (!redisAvailable || !redis) return null;
+  try {
+    const data = await redis.get(key);
+    return data ? JSON.parse(data) : null;
+  } catch (e) { return null; }
+};
+
+const cacheSet = async (key, data, ttl = 120) => {
+  if (!redisAvailable || !redis) return;
+  try {
+    await redis.setex(key, ttl, JSON.stringify(data));
+  } catch (e) {}
+};
+
+// --- Cache Invalidation on writes ---
+const invalidateCache = async (pattern) => {
+  if (!redisAvailable || !redis) return;
+  try {
+    const keys = await redis.keys(pattern);
+    if (keys.length > 0) await redis.del(...keys);
+  } catch (e) {}
+};
+
 // middleware
 
 // Configure CORS to allow known client origins (add more as needed)
@@ -162,12 +202,16 @@ app.post("/createDonationRequest", verifyToken, async (req, res) => {
   const donationRequest = req.body;
   donationRequest.createdAt = new Date();
   const result = await requestsCollection.insertOne(donationRequest);
+  await invalidateCache("cache:*pending-donation-requests*");
+  await invalidateCache("cache:*allDonationRequests*");
   res.send(result);
 });
 
 app.post("/createBlog", verifyToken, async (req, res) => {
   const newBlog = req.body;
   const result = await blogCollection.insertOne(newBlog);
+  await invalidateCache("cache:*allBlogs*");
+  await invalidateCache("cache:*publishedBlogs*");
   res.send(result);
 });
 
@@ -204,29 +248,57 @@ app.get("/user/admin/:email", verifyToken, async (req, res) => {
   }
 });
 
+// --- Cached Route: Pending Donation Requests ---
 app.get("/pending-donation-requests", async (req, res) => {
+  const cacheKey = "cache:pending-donation-requests";
+  const cached = await cacheGet(cacheKey);
+  if (cached) return res.send(cached);
+
   const query = { donationStatus: "pending" };
   const requests = await requestsCollection
     .find(query)
     .sort({ createdAt: -1, date: -1, _id: -1 })
     .toArray();
+
+  await cacheSet(cacheKey, requests, 120);
   res.send(requests);
 });
 
+// --- Cached Route: All Users ---
 app.get("/allUsers", verifyToken, async (req, res) => {
+  const cacheKey = "cache:allUsers";
+  const cached = await cacheGet(cacheKey);
+  if (cached) return res.send(cached);
+
   const allUsers = await usersCollection
     .find()
     .sort({ createdAt: -1, _id: -1 })
     .toArray();
+
+  await cacheSet(cacheKey, allUsers, 180);
   res.send(allUsers);
 });
+
+// --- Cached Route: All Blogs ---
 app.get("/allBlogs", verifyToken, async (req, res) => {
+  const cacheKey = "cache:allBlogs";
+  const cached = await cacheGet(cacheKey);
+  if (cached) return res.send(cached);
+
   const allBlogs = await blogCollection.find().toArray();
+  await cacheSet(cacheKey, allBlogs, 180);
   res.send(allBlogs);
 });
+
+// --- Cached Route: Published Blogs ---
 app.get("/publishedBlogs", async (req, res) => {
+  const cacheKey = "cache:publishedBlogs";
+  const cached = await cacheGet(cacheKey);
+  if (cached) return res.send(cached);
+
   const query = { status: "published" };
   const publishedBlogs = await blogCollection.find(query).toArray();
+  await cacheSet(cacheKey, publishedBlogs, 180);
   res.send(publishedBlogs);
 });
 
@@ -240,15 +312,24 @@ app.get("/donationRequests", verifyToken, async (req, res) => {
     .toArray();
   res.send(userRequests);
 });
+
+// --- Cached Route: All Donation Requests ---
 app.get("/allDonationRequests", verifyToken, async (req, res) => {
+  const cacheKey = `cache:allDonationRequests:${req.query.email}`;
+  const cached = await cacheGet(cacheKey);
+  if (cached) return res.send(cached);
+
   const email = req.query.email;
   const query = { requesterEmail: email };
   const allUserRequests = await requestsCollection
     .find(query)
     .sort({ createdAt: -1, date: -1, _id: -1 })
     .toArray();
+
+  await cacheSet(cacheKey, allUserRequests, 120);
   res.send(allUserRequests);
 });
+
 app.get("/allDonationRequestsAd", verifyToken, async (req, res) => {
   const allDonationRequests = await requestsCollection
     .find()
@@ -257,8 +338,14 @@ app.get("/allDonationRequestsAd", verifyToken, async (req, res) => {
   res.send(allDonationRequests);
 });
 
+// --- Cached Route: All Funding ---
 app.get("/allFunding", verifyToken, async (req, res) => {
+  const cacheKey = "cache:allFunding";
+  const cached = await cacheGet(cacheKey);
+  if (cached) return res.send(cached);
+
   const allFunding = await paymentCollection.find().toArray();
+  await cacheSet(cacheKey, allFunding, 180);
   res.send(allFunding);
 });
 
@@ -288,6 +375,8 @@ app.delete("/requestDelete/:id", verifyToken, verifyAdmin, async (req, res) => {
   const id = req.params.id;
   const query = { _id: new ObjectId(id) };
   const result = await requestsCollection.deleteOne(query);
+  await invalidateCache("cache:*pending-donation-requests*");
+  await invalidateCache("cache:*allDonationRequests*");
   res.send(result);
 });
 
@@ -304,6 +393,7 @@ app.patch("/user-update/:id", verifyToken, async (req, res) => {
     },
   };
   const result = await usersCollection.updateOne(query, updateDoc);
+  await invalidateCache("cache:allUsers");
   res.send(result);
 });
 
@@ -320,6 +410,7 @@ app.patch(
       },
     };
     const result = await usersCollection.updateOne(query, updateDoc);
+    await invalidateCache("cache:allUsers");
     res.send(result);
   },
 );
@@ -334,6 +425,7 @@ app.patch("/blog-status-update/:id", verifyToken, async (req, res) => {
       },
     };
     const result = await blogCollection.updateOne(query, updateStatus);
+    await invalidateCache("cache:*Blogs*");
     res.send(result);
   }
   if (req.body.status === "published") {
@@ -343,6 +435,7 @@ app.patch("/blog-status-update/:id", verifyToken, async (req, res) => {
       },
     };
     const result = await blogCollection.updateOne(query, updateStatus);
+    await invalidateCache("cache:*Blogs*");
     res.send(result);
   }
 });
@@ -359,6 +452,8 @@ app.patch("/request-status-update/:id", verifyToken, async (req, res) => {
       },
     };
     const result = await requestsCollection.updateOne(query, updateStatus);
+    await invalidateCache("cache:*pending-donation-requests*");
+    await invalidateCache("cache:*allDonationRequests*");
     res.send(result);
   }
   if (status === "inprogress") {
@@ -370,6 +465,8 @@ app.patch("/request-status-update/:id", verifyToken, async (req, res) => {
       },
     };
     const result = await requestsCollection.updateOne(query, updateStatus);
+    await invalidateCache("cache:*pending-donation-requests*");
+    await invalidateCache("cache:*allDonationRequests*");
     res.send(result);
   }
 });
@@ -383,6 +480,7 @@ app.patch("/user-update/status/:id", verifyToken, async (req, res) => {
     },
   };
   const result = await usersCollection.updateOne(query, updateDoc);
+  await invalidateCache("cache:allUsers");
   res.send(result);
 });
 
@@ -403,6 +501,8 @@ app.patch("/requestUpdate/:id", verifyToken, async (req, res) => {
     },
   };
   const result = await requestsCollection.updateOne(query, updateDoc);
+  await invalidateCache("cache:*pending-donation-requests*");
+  await invalidateCache("cache:*allDonationRequests*");
   res.send(result);
 });
 
