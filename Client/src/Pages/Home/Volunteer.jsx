@@ -31,39 +31,34 @@ const volunteerRoles = [
 
 const Volunteer = () => {
   return (
-    <section className="bg-slate-50 py-20 dark:bg-slate-950">
+    <section className="bg-slate-50/50 py-24 dark:bg-slate-900/40 border-y border-slate-100 dark:border-slate-800/60">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div>
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-md bg-teal-600 text-white shadow-lg shadow-teal-100">
-              <FaHandsHelping />
-            </div>
-            <p className="text-sm font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">
-              Volunteer program
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              Volunteer
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
-              Give time, skills, and coordination to save more lives.
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+              Coordinate the response.
             </h2>
-            <p className="mt-4 leading-8 text-slate-600 dark:text-slate-300">
-              Volunteers keep the network active beyond a single donation. They
-              organize drives, guide donors, and help urgent requests reach the
-              right people.
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              Volunteers keep the network moving beyond a single donation. They organize drives, guide donors, and help urgent requests reach the right people.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="lg:col-span-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {volunteerRoles.map(({ title, description, icon: Icon }) => (
               <div
                 key={title}
-                className="rounded-lg border border-red-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-red-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:shadow-red-950/30"
+                className="rounded-2xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-red-50 text-red-600">
-                  <Icon />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <Icon className="w-4 h-4" />
                 </div>
-                <h3 className="mt-5 text-lg font-extrabold text-slate-900 dark:text-white">
+                <h3 className="mt-5 text-base font-semibold text-slate-950 dark:text-white">
                   {title}
                 </h3>
-                <p className="mt-2 leading-7 text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {description}
                 </p>
               </div>

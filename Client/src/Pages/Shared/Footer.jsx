@@ -4,104 +4,109 @@ import {
   faTwitter,
 } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
 import { Link } from "react-router-dom";
 import logo from "../../assets/images/logo.png";
 
 export default function Footer() {
-  return (
-    <div>
-      <footer className="bg-teal-950 text-white pt-10">
-        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* About Section */}
-          <div>
-            <div className="flex gap-3 items-center mb-4">
-              <img src={logo} className="h-10" alt="" />
-              <h3 className="text-xl font-extrabold">UnityBlood</h3>
-            </div>
+  const currentYear = new Date().getFullYear();
 
-            <p className="text-sm leading-7 text-teal-50/80">
-              HopePluse is a platform dedicated to connecting blood donors with
+  return (
+    <footer className="border-t border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <div className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* About Section */}
+          <div className="lg:col-span-4">
+            <div className="flex items-center gap-3">
+              <img src={logo} className="h-8 w-8" alt="UnityBlood" />
+              <span className="text-lg font-bold tracking-tight text-slate-950 dark:text-white">
+                UnityBlood
+              </span>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-xs">
+              UnityBlood is a platform dedicated to connecting blood donors with
               those in need. Our mission is to save lives by making blood
               donation simple, efficient, and impactful.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-xl font-extrabold mb-4">Quick Links</h3>
-            <ul className="text-sm space-y-2 text-teal-50/80">
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-950 dark:text-white">
+              Platform
+            </h3>
+            <ul className="mt-6 space-y-4 text-sm text-slate-600 dark:text-slate-400">
               <li>
-                <a href="/about" className="hover:text-white">
+                <Link to="/about" className="transition-colors hover:text-red-600 dark:hover:text-red-400">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <Link to={"/regi"} href="/donate" className="hover:text-white">
+                <Link to="/registration" className="transition-colors hover:text-red-600 dark:hover:text-red-400">
                   Become a Donor
                 </Link>
               </li>
               <li>
-                <a href="/contact" className="hover:text-white">
+                <Link to="/contact" className="transition-colors hover:text-red-600 dark:hover:text-red-400">
                   Contact Us
-                </a>
+                </Link>
               </li>
               <li>
-                <Link
-                  to={"/registration"}
-                  href="/faq"
-                  className="hover:text-white"
-                >
+                <Link to="/faq" className="transition-colors hover:text-red-600 dark:hover:text-red-400">
                   FAQs
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Subscribe Section */}
-          <div>
-            <h3 className="text-xl font-extrabold mb-4">
-              Subscribe to Our Newsletter
+          {/* Newsletter */}
+          <div className="lg:col-span-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-950 dark:text-white">
+              Subscribe to newsletter
             </h3>
-            <p className="text-sm mb-4 leading-7 text-teal-50/80">
-              Stay updated with the latest news and events from UnityBlood.
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+              Stay updated with the latest news and events.
             </p>
-            <form className="flex items-center space-x-2">
+            <form className="mt-6 flex flex-col sm:flex-row gap-3">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="w-full px-4 py-2 rounded-md text-slate-800 outline-none focus:ring-2 focus:ring-red-300"
+                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-950 outline-none transition-colors focus:border-red-600 focus:ring-2 focus:ring-red-600/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-red-500"
                 required
               />
-              <button type="submit" className="rounded-md bg-red-600 px-4 py-2 font-bold text-white transition hover:bg-red-700">
+              <button
+                type="submit"
+                className="rounded-xl bg-red-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+              >
                 Subscribe
               </button>
             </form>
-            <div className="flex space-x-4 mt-4">
-              <a href="#" className="text-teal-50/80 hover:text-white" aria-label="Facebook">
-                <FontAwesomeIcon icon={faFacebook} size="lg" />
-              </a>
-              <a href="#" className="text-teal-50/80 hover:text-white" aria-label="Twitter">
-                <FontAwesomeIcon icon={faTwitter} size="lg" />
-              </a>
-              <a
-                href="#"
-                className="text-teal-50/80 hover:text-white"
-                aria-label="Instagram"
-              >
-                <FontAwesomeIcon icon={faInstagram} size="lg" />
-              </a>
+
+            <div className="mt-8 flex gap-4">
+              {[
+                { icon: faFacebook, label: "Facebook" },
+                { icon: faTwitter, label: "Twitter" },
+                { icon: faInstagram, label: "Instagram" },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href="#"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-colors hover:border-red-600 hover:text-red-600 dark:border-slate-800 dark:text-slate-400 dark:hover:border-red-500 dark:hover:text-red-400"
+                  aria-label={social.label}
+                >
+                  <FontAwesomeIcon icon={social.icon} />
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Bottom Footer */}
-        <div className="bg-slate-950 mt-8 py-4 text-center">
-          <p className="text-sm text-slate-300">
-            © {new Date().getFullYear()} UnityBlood. All rights reserved.
+        <div className="mt-16 border-t border-slate-200/80 pt-8 text-center dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            © {currentYear} UnityBlood. All rights reserved.
           </p>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 }

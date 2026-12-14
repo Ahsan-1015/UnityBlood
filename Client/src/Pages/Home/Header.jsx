@@ -13,87 +13,115 @@ export default function Header() {
   const { user } = useContext(AuthContext);
 
   return (
-    <header className="relative overflow-hidden bg-slate-50 dark:bg-slate-950">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(185,28,28,0.10),rgba(13,148,136,0.08),rgba(255,255,255,0))]"></div>
-      <div className="container relative z-10 mx-auto grid min-h-[calc(100vh-80px)] grid-cols-1 items-center gap-10 px-6 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:py-12">
-        <div className="text-center lg:text-left">
-          <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-md border border-red-200 bg-white/90 px-4 py-2 text-sm font-semibold text-red-700 shadow-sm lg:mx-0 dark:border-red-500/20 dark:bg-slate-900/80 dark:text-red-300">
-            <FaShieldAlt className="text-red-600" />
-            Trusted blood donation network
-          </div>
+    <header className="relative overflow-hidden bg-slate-950 text-white">
+      {/* Immersive background image with architectural grade dark overlays */}
+      <div aria-hidden className="absolute inset-0 z-0">
+        <img
+          src={header_img}
+          alt=""
+          className="h-full w-full object-cover opacity-35 scale-105 transform duration-1000"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
+      </div>
 
-          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl lg:mx-0 lg:text-6xl dark:text-white">
-            Find blood donors faster when every minute matters.
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-700 lg:mx-0 dark:text-slate-300">
-            UnityBlood connects donors, recipients, volunteers, and admins in
-            one organized platform built for urgent requests and community care.
-          </p>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 sm:py-28 lg:py-36">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            {!user && (
+          {/* Left Column: Core Message & Actions */}
+          <div className="lg:col-span-7">
+            {/* Trust Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-red-500/20 bg-red-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-400 backdrop-blur-md">
+              <FaShieldAlt className="text-red-500" />
+              Verified Blood Network & Emergency Response
+            </div>
+
+            {/* Impactful Headline */}
+            <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl leading-[1.08]">
+              Find a life-saving donor <br className="hidden sm:inline" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">
+                before the hour runs out.
+              </span>
+            </h1>
+
+            {/* Subtitle keeping the app's exact purpose */}
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-slate-300 font-normal">
+              UnityBlood connects donors, recipients, and volunteers across every district instantly, replacing frustrating phone trees with reliable coordination.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              {!user && (
+                <Link
+                  to="/registration"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-red-600/30 transition-all hover:bg-red-700 active:scale-95"
+                >
+                  Become a donor
+                  <FaArrowRight className="text-xs" />
+                </Link>
+              )}
               <Link
-                to="/registration"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-red-600 px-6 py-3 font-bold text-white shadow-lg shadow-red-200 transition hover:bg-red-700"
+                to="/searchDonors"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-8 py-4 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-slate-800 hover:border-slate-600 active:scale-95"
               >
-                Become a Donor
-                <FaArrowRight />
+                <FaSearch className="text-xs text-red-400" />
+                Search donors
               </Link>
-            )}
-            <Link
-              to="/searchDonors"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3 font-bold text-slate-900 shadow-sm transition hover:border-red-300 hover:text-red-700"
-            >
-              <FaSearch />
-              Search Donors
-            </Link>
+            </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-3 text-left">
-            {[
-              ["24/7", "Requests"],
-              ["64", "Districts"],
-              ["3x", "Life impact"],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                className="rounded-lg border border-red-100 bg-white/85 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/70"
-              >
-                <p className="text-2xl font-extrabold text-red-700 dark:text-red-400">
-                  {value}
-                </p>
-                <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                  {label}
-                </p>
+          {/* Right Column: Floating Live Context Card */}
+          <div className="lg:col-span-5 lg:flex lg:justify-end">
+            <div className="w-full max-w-md rounded-2xl border border-slate-800/80 bg-slate-900/70 p-6 backdrop-blur-xl shadow-2xl">
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-500">
+                  <FaMapMarkerAlt className="text-lg" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Active Network</span>
+                  </div>
+                  <h3 className="mt-1 text-base font-semibold text-white">
+                    Precision District Matching
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Instantly filter by blood group, division, district, and upazilla to reach donors closest to the medical center.
+                  </p>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
 
-        <div className="relative">
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl shadow-red-100 dark:border-slate-700 dark:bg-slate-900">
-            <img
-              src={header_img}
-              alt="Blood donation volunteer supporting a donor"
-              className="h-[320px] w-full object-cover sm:h-[420px] lg:h-[520px]"
-            />
-          </div>
-          <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-slate-200/70 bg-white/95 p-5 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/90">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-teal-600 text-white">
-                <FaMapMarkerAlt />
-              </div>
-              <div>
-                <p className="text-sm font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">
-                  Local response
-                </p>
-                <p className="mt-1 text-base font-bold text-slate-900 dark:text-white">
-                  Match blood group, district, and upazilla in one place.
-                </p>
+              {/* Mini Quick Metric inside Card */}
+              <div className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-800/80 pt-4 text-center">
+                <div className="rounded-lg bg-slate-950/50 p-3 border border-slate-800/50">
+                  <p className="text-xl font-bold text-white">64+</p>
+                  <p className="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Districts</p>
+                </div>
+                <div className="rounded-lg bg-slate-950/50 p-3 border border-slate-800/50">
+                  <p className="text-xl font-bold text-white">8 Groups</p>
+                  <p className="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Compatible</p>
+                </div>
               </div>
             </div>
           </div>
+
         </div>
+
+        {/* Bottom Metrics Bar */}
+        <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-4 border-t border-slate-800/80 pt-8 tabular-nums">
+          {[
+            ["24/7", "Active Request Support"],
+            ["64+", "Districts Connected"],
+            ["100%", "Secure & Verified Flow"],
+            ["3x", "Faster Response Time"],
+          ].map(([value, label], idx) => (
+            <div key={idx} className="rounded-xl bg-slate-900/30 border border-slate-800/40 p-4 backdrop-blur-sm">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{value}</p>
+              <p className="mt-1 text-xs text-slate-400 font-medium">{label}</p>
+            </div>
+          ))}
+        </div>
+
       </div>
     </header>
   );

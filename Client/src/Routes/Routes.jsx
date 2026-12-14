@@ -36,53 +36,44 @@ const PublishedBlogs = lazy(
 );
 const ErrorPage = lazy(() => import("../Pages/Shared/ErrorPage"));
 const Payment = lazy(() => import("../Pages/Home/Payment"));
+const About = lazy(() => import("../Pages/About/About"));
+const Contact = lazy(() => import("../Pages/Contact/Contact"));
+const FaqPage = lazy(() => import("../Pages/FAQ/FaqPage"));
 
 export const router = createBrowserRouter([
   {
     path: "*",
-    element: <ErrorPage></ErrorPage>,
+    element: <ErrorPage />,
   },
   {
     path: "/",
-    element: <MainLayout></MainLayout>,
+    element: <MainLayout />,
     children: [
-      {
-        path: "/",
-        element: <Home></Home>,
-      },
-      {
-        path: "/registration",
-        element: <Registration></Registration>,
-      },
-      {
-        path: "/login",
-        element: <Login></Login>,
-      },
-      {
-        path: "/searchDonors",
-        element: <Search></Search>,
-      },
+      { path: "/", element: <Home /> },
+      { path: "/about", element: <About /> },
+      { path: "/contact", element: <Contact /> },
+      { path: "/faq", element: <FaqPage /> },
+      { path: "/registration", element: <Registration /> },
+      { path: "/login", element: <Login /> },
+      { path: "/searchDonors", element: <Search /> },
       {
         path: "/pending-donation-requests",
-        element: <PendingDonationRequests></PendingDonationRequests>,
+        element: <PendingDonationRequests />,
       },
       {
         path: "/donation-request-details/:id",
         element: (
           <PrivateRoute>
-            <DonationRequestsDetails></DonationRequestsDetails>
+            <DonationRequestsDetails />
           </PrivateRoute>
         ),
       },
-      {
-        path: "/blogs",
-        element: <PublishedBlogs></PublishedBlogs>,
-      },
+      { path: "/blogs", element: <PublishedBlogs /> },
       {
         path: "/payment",
         element: (
           <PrivateRoute>
-            <Payment></Payment>
+            <Payment />
           </PrivateRoute>
         ),
       },
@@ -92,58 +83,28 @@ export const router = createBrowserRouter([
     path: "/dashboard",
     element: (
       <PrivateRoute>
-        <Dashboard></Dashboard>
+        <Dashboard />
       </PrivateRoute>
     ),
     children: [
-      {
-        index: true,
-        element: <DashboardHome></DashboardHome>,
-      },
-      {
-        path: "profile",
-        element: <Profile></Profile>,
-      },
-      {
-        path: "createDonation",
-        element: <CreateDonation></CreateDonation>,
-      },
-      {
-        path: "request/edit/:id",
-        element: <EditRequest></EditRequest>,
-      },
-      {
-        path: "request/view/:id",
-        element: <DonationRequestsDetails></DonationRequestsDetails>,
-      },
-      {
-        path: "my-donation-requests",
-        element: <MyDonationRequests></MyDonationRequests>,
-      },
-      {
-        path: "all-donation-requests",
-        element: <AllDonationRequests></AllDonationRequests>,
-      },
+      { index: true, element: <DashboardHome /> },
+      { path: "profile", element: <Profile /> },
+      { path: "createDonation", element: <CreateDonation /> },
+      { path: "request/edit/:id", element: <EditRequest /> },
+      { path: "request/view/:id", element: <DonationRequestsDetails /> },
+      { path: "my-donation-requests", element: <MyDonationRequests /> },
+      { path: "all-donation-requests", element: <AllDonationRequests /> },
       {
         path: "all-users",
         element: (
           <AdminRoute>
-            <AllUsers></AllUsers>
+            <AllUsers />
           </AdminRoute>
         ),
       },
-      {
-        path: "content-management",
-        element: <ContentManagement></ContentManagement>,
-      },
-      {
-        path: "content-management/add-blog",
-        element: <AddBlog></AddBlog>,
-      },
-      {
-        path: "settings",
-        element: <Settings></Settings>,
-      },
+      { path: "content-management", element: <ContentManagement /> },
+      { path: "content-management/add-blog", element: <AddBlog /> },
+      { path: "settings", element: <Settings /> },
     ],
   },
 ]);

@@ -29,52 +29,53 @@ const faqs = [
   },
 ];
 
-const FAQ = () => {
+export default function FAQ() {
   return (
-    <section id="faqContainer" className="bg-slate-50 py-20 dark:bg-slate-950">
-      <div className="container mx-auto grid grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-red-600 dark:text-red-400">
-            Questions
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
-            Donation basics, answered clearly.
-          </h2>
-          <p className="mt-4 leading-8 text-slate-600 dark:text-slate-300">
-            Simple answers help donors feel prepared before they respond to a
-            request or visit a donation center.
-          </p>
-          <Lottie
-            animationData={FAQLottie}
-            loop={true}
-            autoplay={true}
-            className="mx-auto mt-6 max-w-sm lg:mx-0"
-          />
-        </div>
-
-        <div className="join join-vertical w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl shadow-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/20">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              className="collapse collapse-arrow join-item border-b border-slate-200 last:border-b-0 dark:border-slate-700"
-            >
-              <input
-                type="radio"
-                name="home-faq-accordion"
-                defaultChecked={index === 0}
+    <section id="faq" className="bg-slate-50/50 py-24 dark:bg-slate-900/40 border-y border-slate-100 dark:border-slate-800/60">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              Questions
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+              Donation basics, answered clearly
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+              Simple answers help donors feel prepared before they respond to a
+              request or visit a donation center.
+            </p>
+            <div className="mt-8 hidden lg:block">
+              <Lottie
+                animationData={FAQLottie}
+                loop={true}
+                autoplay={true}
+                className="max-w-xs"
               />
-              <div className="collapse-title text-lg font-extrabold text-slate-900 dark:text-white">
-                {faq.question}
-              </div>
-              <div className="collapse-content leading-7 text-slate-600 dark:text-slate-300">
-                <p>{faq.answer}</p>
-              </div>
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-8 space-y-3">
+            {faqs.map((faq, index) => (
+              <details
+                key={faq.question}
+                className="group rounded-xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900"
+                open={index === 0}
+              >
+                <summary className="flex cursor-pointer items-center justify-between px-6 py-5 text-sm font-medium text-slate-950 dark:text-white [&::-webkit-details-marker]:hidden list-none">
+                  {faq.question}
+                  <span className="ml-4 shrink-0 text-slate-400 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div className="px-6 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default FAQ;
+}
