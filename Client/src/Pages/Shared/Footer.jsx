@@ -17,7 +17,7 @@ export default function Footer() {
           {/* About Section */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <img src={logo} className="h-8 w-8" alt="UnityBlood" />
+              <img src={logo} className="h-8 w-8" alt="UnityBlood" loading="lazy" />
               <span className="text-lg font-bold tracking-tight text-slate-950 dark:text-white">
                 UnityBlood
               </span>

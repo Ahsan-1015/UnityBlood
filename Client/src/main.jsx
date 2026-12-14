@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import { RouterProvider } from "react-router-dom";
 import { router } from "./Routes/Routes.jsx";
-import AuthProvider from "./providers/AuthProvider.jsx";
+import AuthLazyProvider from "./providers/AuthLazyProvider.jsx";
 import { ThemeProvider } from "./providers/ThemeProvider.jsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 const queryClient = new QueryClient();
@@ -11,7 +11,7 @@ const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ThemeProvider>
-      <AuthProvider>
+      <AuthLazyProvider>
         <QueryClientProvider client={queryClient}>
           <Suspense
             fallback={
@@ -23,7 +23,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <RouterProvider router={router} />
           </Suspense>
         </QueryClientProvider>
-      </AuthProvider>
+      </AuthLazyProvider>
     </ThemeProvider>
   </React.StrictMode>,
 );

@@ -17,8 +17,8 @@ export default function Header() {
       {/* Immersive background image with dark overlays */}
       <div aria-hidden className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=800"
-          srcSet="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=480 480w, https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=80&w=1200 1200w"
+          src="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=72&w=480"
+          srcSet="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=72&w=480 480w, https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=80&w=1200 1200w"
           sizes="100vw"
           alt="Blood donation hero background"
           width="1200"

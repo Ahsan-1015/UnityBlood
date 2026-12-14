@@ -20,7 +20,7 @@ const SectionFallback = () => (
 
 export default function Home() {
   return (
-    <main className="bg-white dark:bg-slate-950 transition-colors duration-300 w-full overflow-x-hidden">
+    <main className="bg-white dark:bg-slate-950 w-full overflow-x-hidden">
       {/* Above the fold - Instant Load */}
       <Header />
       <FeaturedSection />
