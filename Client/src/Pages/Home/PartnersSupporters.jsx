@@ -1,8 +1,3 @@
-import "animate.css";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
-
 const partners = [
   {
     name: "DMC Hospital",
@@ -41,14 +36,15 @@ const PartnersSupporters = () => {
 
         <div className="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-8 opacity-70 dark:opacity-50">
           {partners.map((partner) => (
-            <div
-              key={partner.name}
-              className="flex items-center gap-3"
-            >
+            <div key={partner.name} className="flex items-center gap-3">
               <img
                 src={partner.icon}
                 alt={partner.name}
+                width="64"
+                height="64"
                 className="h-8 w-8 object-contain grayscale opacity-80"
+                loading="lazy"
+                decoding="async"
               />
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 {partner.name}

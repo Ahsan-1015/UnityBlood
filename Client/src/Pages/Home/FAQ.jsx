@@ -1,6 +1,3 @@
-import Lottie from "lottie-react";
-import FAQLottie from "../../assets/faqLottie.json";
-
 const faqs = [
   {
     question: "Who can donate blood?",
@@ -45,14 +42,6 @@ export default function FAQ() {
               Simple answers help donors feel prepared before they respond to a
               request or visit a donation center.
             </p>
-            <div className="mt-8 hidden lg:block">
-              <Lottie
-                animationData={FAQLottie}
-                loop={true}
-                autoplay={true}
-                className="max-w-xs"
-              />
-            </div>
           </div>
 
           <div className="lg:col-span-8 space-y-3">

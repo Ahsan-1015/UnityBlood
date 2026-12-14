@@ -49,14 +49,22 @@ export default function ImpactSection() {
               <img
                 src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&q=80&w=800"
                 alt="Blood donation at center"
+                width="400"
+                height="300"
                 className="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 h-56 lg:h-72 mt-8 lg:mt-12">
               <img
                 src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=800"
                 alt="Donor smiling after donation"
+                width="400"
+                height="300"
                 className="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="col-span-2 rounded-2xl bg-red-600 p-6 text-white dark:bg-red-700">
