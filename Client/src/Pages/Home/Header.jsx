@@ -17,9 +17,12 @@ export default function Header() {
       {/* Immersive background image with architectural grade dark overlays */}
       <div aria-hidden className="absolute inset-0 z-0">
         <img
-          src={header_img}
-          alt=""
-          className="h-full w-full object-cover opacity-35 scale-105 transform duration-1000"
+          src="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=80&w=1600"
+          alt="Blood donation hero background"
+          width="1600"
+          height="900"
+          fetchPriority="high"
+          className="h-full w-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
