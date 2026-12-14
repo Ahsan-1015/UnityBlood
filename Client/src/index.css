@@ -81,10 +81,8 @@
 .db-table-wrap { overflow-x:auto; border-radius:1rem; border:1px solid var(--border); box-shadow:var(--shadow-lg); }
 .db-table { min-width:100%; border-collapse:collapse; }
 
-/* Transition for theme */
-*, *::before, *::after { transition-property: background-color, border-color, color; transition-duration: 200ms; transition-timing-function: ease; }
-/* But don't slow down transforms/opacity */
-.btn-red, .btn-ghost { transition: all 0.2s; }
+/* Transition for theme - only on themed elements, not all elements (perf) */
+.db-page, .db-card, .db-card2, .db-input, .db-select, .db-label, .db-text, .db-text-muted, .db-border { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
 
 /* Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar { width: 3px; }

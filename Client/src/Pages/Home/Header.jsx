@@ -17,11 +17,14 @@ export default function Header() {
       {/* Immersive background image with dark overlays */}
       <div aria-hidden className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=80&w=1200"
+          src="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=800"
+          srcSet="https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=480 480w, https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1579684384525-bed6b27e65c3?auto=format&fit=crop&q=80&w=1200 1200w"
+          sizes="100vw"
           alt="Blood donation hero background"
           width="1200"
           height="800"
           fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/80 to-slate-950 lg:bg-gradient-to-r lg:from-slate-950 lg:via-slate-950/90 lg:to-slate-950/40" />

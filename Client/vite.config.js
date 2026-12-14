@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   build: {
-    target: "esnext",
+    target: "es2020",
     minify: "esbuild",
     cssCodeSplit: true,
     sourcemap: false,
@@ -21,10 +21,16 @@ export default defineConfig({
             if (id.includes("react-router-dom")) return "vendor-router";
             if (id.includes("react-dom") || id.includes("react"))
               return "vendor-react";
+            if (id.includes("aos") || id.includes("lottie-web"))
+              return "vendor-animations";
+            if (id.includes("firebase")) return "vendor-firebase";
             return "vendor";
           }
         },
       },
     },
+  },
+  optimizeDeps: {
+    include: ["react", "react-dom", "react-router-dom"],
   },
 });
