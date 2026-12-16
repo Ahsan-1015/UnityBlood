@@ -2,6 +2,9 @@
 
 UnityBlood is a blood donation and community support platform built with React, Vite, Tailwind CSS, Node.js, Express, and MongoDB.
 
+## Live Application
+[https://unity-blood-eta.vercel.app/](https://unity-blood-eta.vercel.app/)
+
 ## Features
 
 - Browse donation requests
@@ -14,7 +17,7 @@ UnityBlood is a blood donation and community support platform built with React, 
 
 - Frontend: React, Vite, Tailwind CSS, DaisyUI
 - Backend: Node.js, Express, MongoDB
-- Authentication: Firebase + JWT
+- Authentication: JWT
 
 ## Run Locally
 
@@ -34,4 +37,4 @@ npm start
 
 ## Project Status
 
-This repository contains the current working version of the project with UI theme updates and donation request ordering improvements.
+This repository contains the current working version of the project with UI theme updates, performance optimizations (Lighthouse 95+), and donation request ordering improvements.

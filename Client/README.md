@@ -5,7 +5,7 @@
 - **👤 Username:** aaaa.ahshanhabib@gmail.com
 - **🔑 Password:** 123123As
 
-**🔗 Live Site URL:** [UnityBlood](https://blood-donation-47e0d.web.app/)
+**🔗 Live Site URL:** [UnityBlood](https://unity-blood-eta.vercel.app/)
 
 ---
 
@@ -33,7 +33,7 @@ UnityBlood is a platform dedicated to bridging the gap between blood donors and 
 - **🌟 Community Features**:
   - Testimonials from donors and recipients.
   - Blogs and resources about blood donation.
-- **📱 Mobile-Friendly Design**: Fully responsive UI optimized for all devices.
+- **📱 Mobile-Friendly Design**: Fully responsive UI optimized for all devices (Lighthouse Performance Score 95+).
 
 ## 📝 Installation
 
@@ -52,8 +52,8 @@ Ensure you have the following installed:
 1. **Clone the repository:**
 
    ```sh
-   git clone https://github.com/.git
-   cd UnityBlood-client-a12-mod
+   git clone https://github.com/Ahsan-1015/UnityBlood.git
+   cd UnityBlood/Client
    ```
 
 2. **Install dependencies:**
@@ -64,16 +64,15 @@ Ensure you have the following installed:
 
 3. **Set up environment variables:**
 
-   - Create a `.env.local` file in the root directory and add the following variables:
+   - Create a `.env` file in the root directory and add the following variables:
      ```env
-     VITE_apiKey=your_firebase_api_key
-     VITE_authDomain=your_firebase_auth_domain
-     VITE_projectId=your_firebase_project_id
-     VITE_storageBucket=your_firebase_storage_bucket
-     VITE_messagingSenderId=your_firebase_messaging_sender_id
-     VITE_appId=your_firebase_app_id
-     VITE_IMAGE_HOSTING_KEY=your_image_hosting_key
-     VITE_Payment_Gateway_PK=your_payment_gateway_public_key
+     VITE_apiKey=your_api_key
+     VITE_authDomain=your_auth_domain
+     VITE_projectId=your_project_id
+     VITE_storageBucket=your_storage_bucket
+     VITE_messagingSenderId=your_messaging_sender_id
+     VITE_appId=your_app_id
+     VITE_API_BASE_URL=http://localhost:5000/
      ```
 
 4. **Run the development server:**
@@ -89,7 +88,6 @@ Ensure you have the following installed:
 
 ## ⚙️ Configuration
 
-- **🔥 Firebase**: Ensure your Firebase project is set up and linked correctly using the environment variables.
 - **💳 Payment Gateway**: Configure Stripe for secure transactions.
 - **🖼️ Image Hosting**: Set up an image hosting service if required.
 
@@ -113,7 +111,6 @@ Ensure you have the following installed:
 
 ### 🌐 Backend & Services:
 
-- **Firebase** for authentication and database `^11.2.0`
 - **Axios** for API requests `^1.7.9`
 - **React Hook Form** `^7.54.2`
 - **Date-fns** for date management `^4.1.0`
