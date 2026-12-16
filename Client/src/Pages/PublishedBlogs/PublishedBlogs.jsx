@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
 import { FaBookOpen, FaTimes } from "react-icons/fa";
+import fallbackThumbnail from "../../assets/images/header_img.webp";
 import useAxiosPublic from "../../hooks/useAxiosPublic";
 
 const stripHtmlTags = (html) => {
   const tmp = document.createElement("div");
   tmp.innerHTML = html;
   return tmp.textContent || tmp.innerText || "";
+};
+
+const handleThumbnailError = (event) => {
+  event.currentTarget.onerror = null;
+  event.currentTarget.src = fallbackThumbnail;
 };
 
 export default function PublishedBlogs() {
@@ -69,6 +75,7 @@ export default function PublishedBlogs() {
                     src={blog.thumbnailUrl}
                     alt={blog.title}
                     className="h-56 w-full object-cover md:h-full"
+                    onError={handleThumbnailError}
                   />
                   <div className="p-6">
                     <div className="mb-4 inline-flex items-center gap-2 rounded-md bg-red-50 px-3 py-1 text-sm font-bold text-red-700 dark:bg-red-500/10 dark:text-red-400">
@@ -104,6 +111,7 @@ export default function PublishedBlogs() {
               src={selectedBlog.thumbnailUrl}
               alt={selectedBlog.title}
               className="h-64 w-full object-cover"
+              onError={handleThumbnailError}
             />
             <div className="p-6">
               <div className="flex items-start justify-between gap-4">
