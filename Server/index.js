@@ -75,14 +75,14 @@ const corsOptions = {
     // Allow requests with no origin (like mobile apps, curl, server-to-server)
     if (!origin) return callback(null, true);
 
-    // Check if origin is explicitly allowed
-    if (allowedOrigins.includes(origin)) return callback(null, true);
+    // Echo the request origin for allowed sites so credentialed requests pass CORS.
+    if (allowedOrigins.includes(origin)) return callback(null, origin);
 
     // Allow localhost and 127.0.0.1
     if (/^https?:\/\/localhost(:\d+)?$/.test(origin))
-      return callback(null, true);
+      return callback(null, origin);
     if (/^https?:\/\/127\.0\.0\.1(:\d+)?$/.test(origin))
-      return callback(null, true);
+      return callback(null, origin);
 
     // Dynamically allow deployment preview and production domains
     if (
@@ -91,7 +91,7 @@ const corsOptions = {
       /\.firebaseapp\.com$/.test(origin) ||
       /\.web\.app$/.test(origin)
     ) {
-      return callback(null, true);
+      return callback(null, origin);
     }
 
     return callback(new Error("CORS policy: origin not allowed"));
